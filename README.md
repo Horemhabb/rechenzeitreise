@@ -57,6 +57,10 @@ Alle Fotos stammen von Wikimedia Commons und sind gemeinfrei oder CC0:
 - Boston Terrier: Jons63, gemeinfrei, https://commons.wikimedia.org/wiki/File%3ABoston_Terrier_3_Months.JPG
 - Chow-Chow: unbekannt, gemeinfrei, https://commons.wikimedia.org/wiki/File%3AChow_chow_puppy.jpg
 
+## Meret, die Begleiterin
+
+Die zwölf Bilder des Mädchens im Ordner begleiterin/ wurden für diese App mit einem KI-Bildmodell erzeugt (Higgsfield, Nano Banana Pro) und von Hand freigestellt.
+
 ## Schriften
 
 Andika, Marcellus und Noto Sans Egyptian Hieroglyphs (SIL Open Font License 1.1, siehe fonts/LIZENZ.md). Sie werden von der App selbst ausgeliefert.

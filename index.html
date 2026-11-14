@@ -437,6 +437,39 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
 .exam-info { display: flex; gap: 10px; align-items: flex-start; background: var(--gold-soft); border-radius: 10px; padding: 8px 10px; }
 .exam-info p { margin: 0; font-size: .9rem; }
 @media (prefers-reduced-motion: reduce) { .goal-boat { transition: none; } }
+
+/* Meret, die Begleiterin: steht hinter der Aufgabenkarte und schaut über deren oberen Rand.
+   Das Bild ist 176 × 209 px groß (Leinwand 760 × 900), der Kopf liegt bei allen Posen an derselben Stelle. */
+.task-wrap { position: relative; }
+.buddy { position: absolute; right: -14px; bottom: 100%; width: 176px; height: 84px; margin-bottom: -3px; pointer-events: none; z-index: 2;
+  clip-path: inset(-90px -4px 0 -40px); }   /* nur unten abschneiden: dort beginnt die Karte */
+.buddy[hidden] { display: none; }
+.buddy.flip { transform: scaleX(-1); right: 4px; }
+.buddy img { position: absolute; left: 0; top: -24px; width: 176px; height: 209px; transform-origin: 46% 70%; transition: top .28s cubic-bezier(.3, 1.6, .5, 1); }
+.buddy.up img { top: -56px; }   /* reckt sich bei einer gelösten Aufgabe höher */
+.has-buddy .temple-pick, .has-buddy .exam-bar { padding-right: 134px; min-height: 74px; flex-wrap: wrap; row-gap: 0; }
+.has-buddy .temple-pick .tp-change { flex-basis: 100%; padding-left: 44px; }
+.has-buddy .exam-bar .link-btn { flex-basis: 100%; text-align: left; padding-left: 50px; }
+.b-idle { animation: b-idle 3.4s ease-in-out infinite; }
+.b-wave { animation: b-wave .42s ease-in-out 6 alternate, b-idle 3.4s ease-in-out 2.6s infinite; }
+.b-jump { animation: b-jump .56s ease-out 3, b-idle 3.4s ease-in-out 1.8s infinite; }
+.b-clap { animation: b-clap .2s ease-in-out 8 alternate, b-idle 3.4s ease-in-out 1.7s infinite; }
+.b-pop { animation: b-pop .5s ease-out 1, b-idle 3.4s ease-in-out .6s infinite; }
+.b-sway { animation: b-sway 1.5s ease-in-out infinite alternate; }
+.b-nod { animation: b-nod .34s ease-in-out 4 alternate, b-idle 3.4s ease-in-out 1.5s infinite; }
+.b-nudge { animation: b-nudge .5s ease-in-out 6 alternate, b-idle 3.4s ease-in-out 3.1s infinite; }
+@keyframes b-idle { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-2px) rotate(-1.2deg); } }
+@keyframes b-wave { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes b-jump { 0% { transform: translateY(0) scale(1, 1); } 35% { transform: translateY(-20px) scale(.97, 1.04); } 70% { transform: translateY(0) scale(1.04, .96); } 100% { transform: translateY(0) scale(1, 1); } }
+@keyframes b-clap { from { transform: scale(1); } to { transform: scale(1.045) translateY(-3px); } }
+@keyframes b-pop { 0% { transform: scale(.8); } 60% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes b-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes b-nod { from { transform: translateY(0); } to { transform: translateY(5px); } }
+@keyframes b-nudge { from { transform: translateX(0); } to { transform: translateX(6px); } }
+/* Kleine Meret in der Rückmeldung, wenn die große gerade nicht zu sehen ist */
+.buddy-mini { float: right; width: 78px; height: 92px; margin: -4px -4px 0 6px; background-repeat: no-repeat; background-size: auto 104px; background-position: -5px -14px; }
+.buddy-full { width: 200px; height: 220px; background-repeat: no-repeat; background-size: auto 264px; background-position: -20px -45px; }
+@media (prefers-reduced-motion: reduce) { .buddy img { animation: none !important; transition: none; } }
 </style>
 </head>
 <body>
@@ -466,7 +499,10 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   <button class="temple-pick" id="templeBtn" type="button"></button>
   <div class="exam-bar" id="examBar" hidden></div>
 
-  <main class="task" id="task"></main>
+  <div class="task-wrap">
+    <div class="buddy" id="buddy" aria-hidden="true" hidden><img id="buddyImg" alt="" draggable="false"></div>
+    <main class="task" id="task"></main>
+  </div>
   <div class="choices main" id="mainChoices" hidden></div>
   <div class="pad" id="pad" aria-label="Zahlen eingeben"></div>
   <p class="foot" id="foot"></p>
@@ -2844,7 +2880,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     mode: "auto", anteil: 40, sicher: "4in5", textShare: 40, lock: false,
     detektiv: true, frustN: 3, uebTag: true, retry: true,
     fx: true, vol: "mittel", speech: true, readBtn: true, name: "", titel: "f",
-    rewardEvery: 5, goldEvery: 50, mythen: true, goal: 20,
+    rewardEvery: 5, goldEvery: 50, mythen: true, goal: 20, buddy: true,
   };
   const CFG_RULE = {
     mode: ["auto", "manual"], sicher: ["3in3", "4in5", "9in10"], frustN: [0, 2, 3, 4, 5], vol: ["leise", "mittel", "laut"],
@@ -2858,7 +2894,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     stufe: 2, lvl: "", lvlSince: 0,
     correct: 0, sincePup: 0, goldN: 0, bag: [], lastPup: "", pups: {}, treasures: [], docs: [], tg: {}, rank: 0,
     stats: {}, days: {}, err: {}, seq: 0, recentT: [], savedAt: 0,
-    exams: {}, honors: [], dayCount: 0, goalDay: "",
+    exams: {}, honors: [], dayCount: 0, goalDay: "", metBuddy: false,
   });
   let state = freshState();
 
@@ -2939,6 +2975,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     o.honors = Array.isArray(raw.honors) ? [...new Set(raw.honors.filter((h) => HONOR_BY_ID[h]))] : [];
     o.dayCount = Math.max(int(raw.dayCount, 0, 1e5) ?? 0, Object.keys(o.days).length);
     o.goalDay = typeof raw.goalDay === "string" && DAY_RE.test(raw.goalDay) ? raw.goalDay : "";
+    o.metBuddy = raw.metBuddy === true;
     return o;
   }
 
@@ -3312,7 +3349,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   // ---------- LOGIK-ENDE ----------
 
   // ===================== APP: Speichern, Töne, Darstellung, Eingabe, Belohnungen, Eltern =====================
-  const VERSION = "3.0";
+  const VERSION = "3.1";
   const STORE_KEY = "rechenzeitreise-v1";
   const OLD_KEY = "rechen-geschichten-v1";
   const BACKUP_KEY = "rzr-backup-at";
@@ -3490,7 +3527,9 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     task = t;
     ui = { inputs: { main: "" }, active: "main", tries: 0, stepTries: t.steps.map(() => 0), stepIdx: firstOpen(0), shownSteps: t.steps.map(() => false),
       helperOpen: false, usedHelp: false, revealed: false, solved: false, queue: [], fb: ["", ""], stepFb: {}, tipOn: {}, shake: null, wrongPick: null, nudge: false, offer: false,
-      wrongs: [], stepWrongs: 0, t0: Date.now(), logged: false };
+      wrongs: [], stepWrongs: 0, t0: Date.now(), logged: false,
+      idle: buddyGreeted ? (t.kind === "text" ? "rolle" : pick(["denken", "denken", "mut"])) : "hallo" };
+    buddyGreeted = true;
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -3589,6 +3628,47 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     if (!ch) eq = eq.replace("?", `${slotHTML("main")}${task.answer.unit ? `<span class="unit">${esc(task.answer.unit)}</span>` : ""}`);
     return `${task.prompt ? `<p class="question">${task.prompt}</p>` : ""}${task.pic ? `<div class="pic">${task.pic.kind === "strahl" ? strahlSVG(task.pic) : fracSVG(task.pic.shape, task.pic.n, task.pic.d)}</div>` : ""}<div class="equation">${eq}</div>`;
   }
+  // ---------- Meret, die Begleiterin: schaut über die Aufgabenkarte und reagiert auf das, was gerade passiert ----------
+  // Zwölf Posen (Ordner begleiterin/), alle auf derselben Leinwand mit dem Kopf an derselben Stelle.
+  const BUDDY_POSES = ["hallo", "denken", "rolle", "mut", "zeigen", "trost", "jubel", "klatschen", "staunen", "stern", "welpe", "schreiberin"];
+  const buddySrc = (p) => `begleiterin/${p}.webp`;
+  let buddyGreeted = false, buddyNow = "";
+  // pose: Bild, anim: Bewegung, up: sie reckt sich höher über die Karte, flip: gespiegelt (zeigt zur Aufgabe), react: Reaktion auf eine Eingabe
+  function buddyState() {
+    if (ui.solved) {
+      if (ui.code === 0) return { pose: "mut", anim: "nod", up: true, react: true };
+      if (ui.goalHit || ui.star) return { pose: "stern", anim: "jump", up: true, react: true };
+      if (ui.q0 === "pup") return { pose: "welpe", anim: "sway", up: true, react: true };
+      if (ui.q0) return { pose: "staunen", anim: "pop", up: true, react: true };
+      if (ui.code === 3) return { pose: ui.cheer, anim: ui.cheer === "jubel" ? "jump" : "clap", up: true, react: true };
+      return { pose: "klatschen", anim: "clap", up: true, react: true };
+    }
+    if (ui.helperOpen || ui.revealed) return { pose: "zeigen", anim: "nudge", flip: true };
+    if (ui.tries >= 2) return { pose: "mut", anim: "nod", up: true, react: true };
+    if (ui.tries === 1 || ui.stepWrongs) return { pose: "trost", anim: "sway", up: true, react: true };
+    return { pose: ui.idle, anim: ui.idle === "hallo" ? "wave" : "idle" };
+  }
+  const buddyInView = () => { const r = $("buddy").getBoundingClientRect(); return r.bottom > 50 && r.top < window.innerHeight - 20; };
+  function updateBuddy() {
+    const el = $("buddy"), on = !!state.cfg.buddy;
+    el.hidden = !on; $("app").classList.toggle("has-buddy", on);
+    if (!on || !ui) return;
+    const s = buddyState(), key = `${s.pose}|${s.anim}|${ui.solved}`;
+    el.classList.toggle("up", !!s.up); el.classList.toggle("flip", !!s.flip);
+    if (key === buddyNow) return;   // gleiche Lage: die laufende Bewegung nicht neu starten
+    buddyNow = key;
+    const img = $("buddyImg");
+    img.src = buddySrc(s.pose); img.className = ""; void img.offsetWidth; img.className = "b-" + s.anim;
+  }
+  BUDDY_POSES.forEach((p) => { const i = new Image(); i.src = buddySrc(p); });   // vorab laden, damit der Wechsel nicht flackert
+  function introBuddy() {
+    detail("Das ist Meret", `<div class="buddy-full" role="img" aria-label="Ein ägyptisches Mädchen mit Seitenzopf winkt" style="background-image:url(${buddySrc("hallo")})"></div>`,
+      `<p><b>„Hallo! Ich bin Meret.“</b></p><p>„Ich lebe im alten Ägypten und lerne gerade schreiben und rechnen, genau wie du. Ich begleite dich auf deiner Rechenzeitreise: Ich schaue über die Aufgabenkarte, denke mit und freue mich mit dir.“</p>
+       <p class="note">Merets Zopf an der Seite heißt Jugendlocke. So trugen Kinder im alten Ägypten ihr Haar. Ihr Name bedeutet „die Geliebte“.</p>`,
+      [["Los geht’s!", () => {}]], null);
+    state.metBuddy = true; save();
+  }
+
   function render() {
     const a = task.answer, ch = a.type === "choice", T0 = TEMPLE_BY_ID[task.area];
     const label = task.kind === "text" ? TOPIC_LABEL[(T.find((x) => x.id === task.tid) || {}).topic] || T0.short : T0.short;
@@ -3607,7 +3687,8 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
       ${ui.solved ? `<button type="button" class="btn go" id="nextBtn">${nextLabel}</button>` : ""}</div>`;
     const offer = ui.offer ? `<div class="offer"><p>Das waren ein paar knifflige Aufgaben. Soll als Nächstes etwas Leichteres kommen?</p><div class="btn-row"><button class="btn go" type="button" data-offer="1">Ja, gern</button><button class="btn" type="button" data-offer="0">Nein, weiter so</button></div></div>` : "";
     $("task").className = "task" + (task.kind === "text" ? " is-text" : " is-eq");
-    $("task").innerHTML = `${tags}${bodyH}<p class="feedback ${ui.fb[1]}">${ui.fb[0]}</p>${sol}${starH}${offer}${actions}${ui.helperOpen ? helperHTML() : ""}`;
+    const bs = buddyState(), mini = state.cfg.buddy && bs.react && ui.fb[0] && !buddyInView() ? `<span class="buddy-mini" style="background-image:url(${buddySrc(bs.pose)})" aria-hidden="true"></span>` : "";
+    $("task").innerHTML = `${tags}${bodyH}<p class="feedback ${ui.fb[1]}">${mini}${ui.fb[0]}</p>${sol}${starH}${offer}${actions}${ui.helperOpen ? helperHTML() : ""}`;
     const mc = $("mainChoices");
     mc.hidden = !ch;
     if (ch) mc.innerHTML = choicesHTML(a.options, a.value, "main", ui.solved, ui.wrongPick && ui.wrongPick.scope === "main" ? ui.wrongPick.val : null);
@@ -3616,6 +3697,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     if (tg) $("sepKey").textContent = SEP[tg.type] === "R" ? "Rest" : SEP[tg.type];
     $("app").classList.toggle("helping", ui.helperOpen && !!tg);
     ui.shake = null; ui.wrongPick = null; ui.nudge = false;
+    updateBuddy();
   }
   function solutionLine() {
     const v = task.answer.type === "choice" ? task.answer.value : shown(task.answer);
@@ -3681,6 +3763,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     if (code >= 1) { (ui.queue.some((q) => q.gold || q.type === "treasure") || ui.goalHit ? SFX.gold : ui.queue.length ? SFX.pup : () => SFX.ok(mem.streak))(); speak(msg); }
     else SFX.soft();
     if (needOffer()) ui.offer = true;
+    ui.code = code; ui.q0 = ui.queue.length ? ui.queue[0].type : ""; ui.cheer = pick(["jubel", "jubel", "klatschen"]);
     render(); renderProgress(pop);
     const nb = $("nextBtn"); if (nb) nb.focus({ preventScroll: true });
   }
@@ -3993,10 +4076,10 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     examStart(area); newTask(); renderProgress();
     ui.fb = [`Die Prüfung beginnt: ${EXAM_N} Aufgaben aus dem Tempel ${godArticle(TEMPLE_BY_ID[area].god)} ${GODS[TEMPLE_BY_ID[area].god].name}. Rechne in Ruhe, nur ohne Hilfe zählt.`, "good"]; render();
   }
-  function detail(title, art, text, btns = []) {
+  function detail(title, art, text, btns = [], back = "Zurück") {
     $("detailTitle").textContent = title; $("detailArt").innerHTML = art; $("detailText").innerHTML = text;
     const box = $("detailBtns"); box.innerHTML = "";
-    [...btns, ["Zurück", null]].forEach(([label, fn]) => {
+    [...btns, ...(back ? [[back, null]] : [])].forEach(([label, fn]) => {
       const b = document.createElement("button"); b.type = "button"; b.className = fn ? "big-btn" : "link-btn"; b.textContent = label;
       b.addEventListener("click", () => { $("detail").hidden = true; if (fn) fn(); });
       box.append(b);
@@ -4141,6 +4224,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
         <label class="row-sel" for="cfg-goal">Tagesziel <select id="cfg-goal" data-cfg-sel="goal">${CFG_RULE.goal.map((n) => opt(n, c.goal, n ? `${n} Aufgaben am Tag` : "aus")).join("")}</select></label>
         <p class="note">Das Tagesziel zeigt eine Sonnenbarke auf der Startseite und zählt die Tage in Folge. Es gibt keine Strafe, wenn ein Tag ausfällt. Die Serie beginnt dann einfach neu.</p>
         <label class="row-sel" for="cfg-goldEvery">Gold alle <select id="cfg-goldEvery" data-cfg-sel="goldEvery">${[0, 50, 100].map((n) => opt(n, c.goldEvery, n ? `${n} Aufgaben` : "nie")).join("")}</select></label>
+        ${chk("buddy", "Meret, die Begleiterin, anzeigen", "Ein ägyptisches Mädchen schaut über die Aufgabenkarte, denkt mit und freut sich mit.")}
         ${chk("mythen", "Kleine Geschichten aus den Mythen zeigen", "Kindgerecht erzählt, zum Beispiel wie Isis die Teile wieder zusammenfügt.")}
         <p class="note">${PUPS.length} Welpenfotos, keines doppelt, bevor alle einmal dran waren. ${PUPS.filter((p) => !p.credit).length ? `${PUPS.filter((p) => !p.credit).length} davon sind Übergangsfotos ohne freie Lizenz.` : "Alle Fotos sind gemeinfrei oder CC0 (Wikimedia Commons)."}</p>
       </section>
@@ -4242,7 +4326,8 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   const pb = $("parentsBody");
   pb.addEventListener("change", (e) => {
     const t = e.target;
-    if (t.dataset.cfg) { state.cfg[t.dataset.cfg] = t.checked; dirtyTask = dirtyTask || t.dataset.cfg === "mode"; }
+    if (t.dataset.cfg === "buddy") { state.cfg.buddy = t.checked; buddyNow = ""; updateBuddy(); }
+    else if (t.dataset.cfg) { state.cfg[t.dataset.cfg] = t.checked; dirtyTask = dirtyTask || t.dataset.cfg === "mode"; }
     else if ("cfgMode" in t.dataset) { state.cfg.mode = t.checked ? "auto" : "manual"; dirtyTask = true; }
     else if (t.dataset.cfgSel) { const k = t.dataset.cfgSel, v = CFG_RULE[k].find((x) => String(x) === t.value); if (v !== undefined) state.cfg[k] = v; if (k === "rewardEvery") state.sincePup = Math.min(state.sincePup, v - 1); }
     else if (t.dataset.area) {
@@ -4307,6 +4392,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   newTask();
   initCloud();
   hashOpen();
+  if (state.cfg.buddy && !state.metBuddy && $("parents").hidden) introBuddy();
 
 })();
 </script>
