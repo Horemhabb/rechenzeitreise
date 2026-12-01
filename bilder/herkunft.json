@@ -1,0 +1,34 @@
+{
+ "goetter": {
+  "ra": "rzr_ra_b",
+  "thot": "rzr_thot_v2_a",
+  "osiris": "rzr_osiris_v2_a",
+  "bastet": "rzr_bastet_a",
+  "isis": "rzr_isis_v2_b",
+  "seschat": "rzr_seschat_v2_a",
+  "horus": "rzr_horus_a",
+  "hathor": "rzr_hathor_a"
+ },
+ "herrscher": {
+  "cheops": "rzr_cheops_v2_a",
+  "nofretete": "rzr_nofretete_b",
+  "ramses": "rzr_ramses_b",
+  "hatschepsut": "rzr_hatschepsut_v2_a",
+  "tutanchamun": "rzr_tutanchamun_v2_a",
+  "kleopatra": "rzr_kleopatra_a"
+ },
+ "schaetze": {
+  "kartusche": "rzr_kartusche_b",
+  "maske": "rzr_maske_b",
+  "skarabaeus": "rzr_skarabaeus_b",
+  "muenze": "rzr_muenze_b",
+  "auge": "rzr_auge_v2_c",
+  "nofretete": "rzr_nofretete_buste_v2_a",
+  "anch": "rzr_anch_b",
+  "pyramide": "rzr_pyramide_v2_b",
+  "barke": "rzr_barke_a",
+  "abusimbel": "rzr_abusimbel_b",
+  "palette": "rzr_palette_v2_b",
+  "tempel": "rzr_hatschepsut_tempel_b"
+ }
+}

@@ -327,6 +327,17 @@ table.plan caption { text-align: left; color: var(--muted); font-size: .85rem; p
 .temple-card.on { border-color: var(--lapis); box-shadow: 0 0 0 3px var(--lapis-soft); }
 .tc-god { width: 42px; height: 80px; flex: none; display: grid; place-items: center; }
 .tc-god svg { width: 42px; height: 80px; }
+.tc-god img, .detail-god img, .doc-god img, .career-art img, .rc-art img, .detail-ruler img, .doc-ruler img { display: block; width: auto; max-width: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
+.tc-god img { height: 80px; }
+.detail-god img { height: 230px; }
+.doc-god img { height: 160px; }
+.career-art img { height: 150px; margin-inline: auto; }
+.rc-art img { height: 130px; margin-inline: auto; }
+.detail-ruler img, .doc-ruler img { height: 230px; margin-inline: auto; }
+.kartusche-art { position: relative; width: 100%; height: 100%; container-type: inline-size; }
+.kartusche-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.k-name { position: absolute; left: 34%; top: 27%; width: 33%; height: 50%; display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 2cqw; font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif; font-size: var(--fs, 12cqw); line-height: 1.05; color: var(--ink, #1c1917); }
+.k-col { display: flex; flex-direction: column; align-items: center; -webkit-text-stroke: .025em currentColor; }
 .tc-god.auto svg { width: 30px; height: 40px; overflow: visible; }
 .tc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tc-text small { color: var(--muted); font-size: .8rem; line-height: 1.25; }
@@ -647,10 +658,10 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   const GODS = {
     ra: { name: "Ra", title: "Gott der Sonne",
       fact: "Ra ist der Sonnengott. Er wird mit dem Kopf eines Falken und einer Sonnenscheibe darauf gezeigt.",
-      story: "Am Tag fährt Ra mit seiner Barke über den Himmel. In der Nacht reist er durch die Unterwelt, wo die große Schlange Apophis auf ihn wartet. Jeden Morgen besiegt er sie, und darum geht die Sonne immer wieder auf." },
+      story: "Am Tag fährt Ra mit seiner Barke über den Himmel. In der Nacht reist er durch die Unterwelt, wo die große Schlange Apophis auf ihn wartet. Jeden Morgen besiegt er sie. So erklärten sich die Ägypter, warum die Sonne immer wieder aufgeht." },
     thot: { name: "Thot", title: "Gott der Weisheit, der Schrift und des Rechnens",
       fact: "Thot hat den Kopf eines Ibis, eines Vogels mit langem, gebogenem Schnabel. Die Ägypter glaubten, er habe die Hieroglyphen erfunden.",
-      story: "Einmal spielte Thot gegen den Mond ein Brettspiel und gewann ein kleines Stück seines Lichts, etwa ein Siebzigstel. Daraus machte er fünf neue Tage. Seitdem hat das Jahr 365 Tage statt 360. Rechne nach: 360 : 70 ist ungefähr 5." },
+      story: "Eine alte Sage erzählt: Einmal spielte Thot gegen den Mond ein Brettspiel und gewann ein kleines Stück seines Lichts, etwa ein Siebzigstel. Daraus machte er fünf neue Tage. Seitdem, so die Sage, hat das Jahr 365 Tage statt 360. Rechne nach: 360 : 70 ist ungefähr 5." },
     osiris: { name: "Osiris", title: "Gott der Unterwelt und der Fruchtbarkeit",
       fact: "Osiris hat grüne Haut wie junges Korn. Er trägt eine hohe weiße Krone mit Federn, einen Krummstab und eine Geißel.",
       story: "Sein Bruder Seth war eifersüchtig und ließ Osiris verschwinden. Seine Frau Isis suchte ihn überall und fand ihn wieder. Seitdem herrscht Osiris im Jenseits und lässt jedes Jahr nach der Nilflut das Korn neu wachsen." },
@@ -708,7 +719,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
       fact: "Ramses II. regierte etwa 66 Jahre lang, so lange wie kaum ein anderer Pharao.",
       story: "Er ließ die Tempel von Abu Simbel in einen Felsen hauen. Als ein Stausee sie überfluten sollte, wurden sie in den 1960er-Jahren in Blöcke zersägt und weiter oben wieder aufgebaut." },
     hatschepsut: { name: "Hatschepsut", years: "um 1479 bis 1458 v. Chr.",
-      fact: "Hatschepsut regierte als Pharaonin. Bei Feiern trug sie den Königsbart wie ein männlicher Pharao.",
+      fact: "Hatschepsut regierte als Pharaonin. Auf Statuen und Bildern ließ sie sich mit dem Königsbart zeigen, wie ein männlicher Pharao.",
       story: "Sie schickte Schiffe ins ferne Land Punt. Die brachten Weihrauchbäume mit, die vor ihrem Tempel in Deir el-Bahari gepflanzt wurden." },
     tutanchamun: { name: "Tutanchamun", years: "um 1332 bis 1323 v. Chr.",
       fact: "Tutanchamun wurde schon mit etwa neun Jahren König.",
@@ -780,9 +791,9 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   // Hieroglyphen-Alphabet (Einkonsonantenzeichen). Eine Annäherung: Die Ägypter schrieben keine Vokale wie wir.
   const HIERO = {
     A: "\u{1313F}", B: "\u{130C0}", C: "\u{133A1}", D: "\u{130A7}", E: "\u{131CB}", F: "\u{13191}", G: "\u{133BC}", H: "\u{13254}",
-    I: "\u{131CB}", J: "\u{13193}", K: "\u{133A1}", L: "\u{130ED}", M: "\u{13153}", N: "\u{13216}", O: "\u{1336F}", P: "\u{132AA}",
+    I: "\u{131CB}", J: "\u{13193}", K: "\u{133A1}", L: "\u{130ED}", M: "\u{13153}", N: "\u{13216}", O: "\u{13171}", P: "\u{132AA}",
     Q: "\u{1320E}", R: "\u{1308B}", S: "\u{132F4}", T: "\u{133CF}", U: "\u{13171}", V: "\u{13191}", W: "\u{13171}", X: "\u{133A1}\u{132F4}",
-    Y: "\u{131CC}", Z: "\u{13283}", "Ä": "\u{1313F}", "Ö": "\u{1336F}", "Ü": "\u{13171}", "ß": "\u{132F4}",
+    Y: "\u{131CC}", Z: "\u{13283}", "Ä": "\u{1313F}", "Ö": "\u{13171}", "Ü": "\u{13171}", "ß": "\u{132F4}",
   };
   function hieroName(name) {
     let s = String(name || "").toUpperCase().replace(/[^A-ZÄÖÜß]/g, ""), out = "";
@@ -1373,7 +1384,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     return {
       story: `Es ist 14.00 Uhr. ${p.n} ist um ${M("15.00 Uhr")} bei ${p.sein}em Cousin zum Geburtstag eingeladen. Zur Straßenbahnhaltestelle ${M("Hauptstraße")} braucht ${p.er} ${M(w + " Minuten")}. Die Bahn hält nach der ${M("zweiten Station")} genau vor der Haustür des Cousins.`,
       table: { head: null, rows: stops.map(([n, o]) => [n, ...dep.map((t) => tm(t + o) + " Uhr")]), caption: "Teil des Fahrplans" },
-      question: `Um wie viel Uhr muss ${p.n} spätestens losgehen, um pünktlich zu sein?`,
+      question: `Um wie viel Uhr muss ${p.n} spätestens losgehen, um vor 15.00 Uhr anzukommen?`,
       answer: { type: "time", value: d - w, unit: "Uhr" },
       given: ["Feier um 15.00 Uhr", `${w} Minuten bis zur Haltestelle Hauptstraße`, "aussteigen an der zweiten Station", "Fahrplan"], wanted: "die Uhrzeit, zu der man spätestens losgehen muss",
       bild: "Stell dir vor, du stehst mit einem Geschenk unter dem Arm an der Haltestelle und schaust auf den Fahrplan.",
@@ -2443,6 +2454,29 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     lapis: "#2a4f9e", lapisD: "#1b3570", turq: "#2a9d8f", red: "#c23b2a", black: "#1c1917", white: "#fffaf0", sand: "#e9cf94",
   };
   let artUid = 0;
+  // Gemalte Bilder für Götter, Herrscher und Schätze (Meret-Stil, siehe README). Fehlt ein Bild oder lädt es nicht,
+  // springt die gezeichnete SVG-Fassung ein (Fehler-Listener unten), das Spiel bleibt also immer vollständig.
+  const ART_DIR = { gott: "bilder/goetter/", herrscher: "bilder/herrscher/", schatz: "bilder/schaetze/" };
+  function artImg(kind, id, alt) {
+    return `<img class="art-img art-${kind}" src="${ART_DIR[kind]}${id}.webp" alt="${esc(alt || "")}" data-kind="${kind}" data-id="${id}" draggable="false" decoding="async">`;
+  }
+  function godArt(id) { return artImg("gott", id, GODS[id] ? GODS[id].name : ""); }
+  function rulerArt(id) { return artImg("herrscher", id, RULERS[id] ? RULERS[id].name : ""); }
+  function treasureArt(id, name) {
+    const t = TREASURE_BY_ID[id];
+    if (id !== "kartusche") return artImg("schatz", id, t ? t.name : "");
+    // Die Kartusche trägt den Namen des Kindes in Hieroglyphen: als Text über dem gemalten Ring, senkrecht wie auf Tempelwänden
+    const glyphs = [...(hieroName(name) || "\u{132F9}\u{131F3}\u{13283}")], n = glyphs.length;
+    const cols = n > 5 ? 2 : 1, per = Math.ceil(n / cols), fs = Math.min(cols === 1 ? 14 : 11, 42 / per);
+    const spalten = Array.from({ length: cols }, (_, c) => `<span class="k-col">${glyphs.slice(c * per, (c + 1) * per).map((g) => `<span>${esc(g)}</span>`).join("")}</span>`).join("");
+    return `<div class="kartusche-art">${artImg("schatz", "kartusche", t ? t.name : "")}<span class="k-name" style="--fs:${f1(fs)}cqw" aria-hidden="true">${spalten}</span></div>`;
+  }
+  document.addEventListener("error", (e) => {
+    const t = e.target;
+    if (!(t instanceof HTMLImageElement) || !t.classList.contains("art-img")) return;
+    const k = t.dataset.kind, id = t.dataset.id, box = t.closest(".kartusche-art") || t;
+    box.outerHTML = k === "gott" ? godSVG(id) : k === "herrscher" ? rulerSVG(id) : treasureSVG(id, state.cfg.name);
+  }, true);
   const f1 = (n) => Math.round(n * 10) / 10;
   const line = (x1, y1, x2, y2, col, w) =>
     `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${C.ink}" stroke-width="${w + 3}" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
@@ -3349,7 +3383,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   // ---------- LOGIK-ENDE ----------
 
   // ===================== APP: Speichern, Töne, Darstellung, Eingabe, Belohnungen, Eltern =====================
-  const VERSION = "3.1";
+  const VERSION = "3.2";
   const STORE_KEY = "rechenzeitreise-v1";
   const OLD_KEY = "rechen-geschichten-v1";
   const BACKUP_KEY = "rzr-backup-at";
@@ -3882,7 +3916,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
       $("rewardSheet").className = "sheet reward-sheet is-gold";
       $("rewardNew").hidden = false;
       $("rewardTitle").textContent = `Goldschatz! ${state.cfg.goldEvery} Aufgaben geschafft`;
-      $("rewardPhoto").className = "photo treasure"; $("rewardPhoto").innerHTML = treasureSVG(t.id, state.cfg.name);
+      $("rewardPhoto").className = "photo treasure"; $("rewardPhoto").innerHTML = treasureArt(t.id, state.cfg.name);
       $("rewardName").textContent = t.name;
       $("rewardFact").textContent = t.fact + (t.ruler ? " " + RULERS[t.ruler].fact : "");
       $("rewardMore").textContent = `${state.treasures.length} von ${TREASURES.length} Goldschätzen gefunden.`;
@@ -3921,13 +3955,13 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     if (q.type === "grade") {
       const t = TEMPLE_BY_ID[q.a], g = GODS[t.god], about = (state.cfg.titel === "m" ? GRADE_ABOUT_M : GRADE_ABOUT)[q.g];
       return { title: q.g === 1 ? "Aufnahme in den Tempel" : q.g === 2 ? `Weihe ${zur()} ` + gradeName(2) : `Weihe ${zur()} ` + gradeName(3),
-        art: `<div class="doc-god">${godSVG(t.god)}</div><div class="doc-seal">${sealSVG(t.id, q.g)}</div>`,
+        art: `<div class="doc-god">${godArt(t.god)}</div><div class="doc-seal">${sealSVG(t.id, q.g)}</div>`,
         text: `${cap(who)} ${who === "du" ? "bist" : "ist"} nun <b>${gradeName(q.g)}</b> im Tempel ${godArticle(t.god)} ${g.name} (${about}). Bereich: ${t.area}. Siegel aus ${SEALS[q.g]}.`
           + `<span class="doc-why">Das bringt ${ptsWord(q.g)} in diesem Tempel. Auf deinem Weg ${zur()} ${rankName(RANKS.length - 1)} hast du jetzt ${pts} von ${MAX_POINTS} Punkten, ${rankNextLine()}.</span>`,
         say: `${gradeName(q.g)} im Tempel ${godArticle(t.god)} ${g.name}!` };
     }
     const r = RANKS[q.r], ru = r.ruler ? RULERS[r.ruler] : null;
-    return { title: rankName(q.r), art: ru ? `<div class="doc-ruler">${rulerSVG(r.ruler)}</div>` : "",
+    return { title: rankName(q.r), art: ru ? `<div class="doc-ruler">${rulerArt(r.ruler)}</div>` : "",
       text: ru ? `${ru.name} ernennt ${who === "du" ? "dich" : who} zur Würde: <b>${rankName(q.r)}</b>.${q.r === RANKS.length - 1 ? " Wie Hatschepsut regierst du nun selbst!" : ""} ${esc(r.about)}<span class="doc-why">${ru.name} ist jetzt in deiner Sammlung bei den Pharaonen. ${cap(rankNextLine())}.</span>` : `${cap(who)} beginnt als ${rankName(q.r)}.`,
       say: `Du bist jetzt ${rankName(q.r)}!` };
   }
@@ -3960,11 +3994,11 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     const temples = TEMPLES.map((t) => {
       const g = state.tg[t.id] || 0, nt = templeNext(t.id);
       const goal = `${STAR(Math.min(3, Math.round(starsIn(t.id) / starsMax(t.id) * 3)))} ${starsIn(t.id)} von ${starsMax(t.id)} Sternen<br>` + (nt ? `Für ${gradeName(nt.g)}: ${nt.have} von ${nt.need} Aufgabenarten mit ${"★".repeat(nt.g)}` : "Höchster Grad erreicht");
-      return `<button type="button" class="temple-card" data-temple="${t.id}"><span class="tc-god">${godSVG(t.god)}</span>
+      return `<button type="button" class="temple-card" data-temple="${t.id}"><span class="tc-god">${godArt(t.god)}</span>
         <span class="tc-text"><b>${GODS[t.god].name}: ${t.short}</b><small>${g ? `${gradeName(g)} · ${ptsWord(g)}` : "Noch kein Grad"}</small><small class="goal">${goal}</small>
         ${nt ? `<span class="minibar"><span style="width:${Math.min(100, nt.have / nt.need * 100)}%"></span></span>` : ""}</span><span class="tc-seal">${sealSVG(t.id, g)}</span></button>`;
     }).join("");
-    return `<div class="career"><div class="career-art">${cur.ruler ? rulerSVG(cur.ruler) : godSVG("thot")}</div><div>
+    return `<div class="career"><div class="career-art">${cur.ruler ? rulerArt(cur.ruler) : godArt("thot")}</div><div>
         <p class="note">Dein Rang</p><p class="rank">${rankName(state.rank)}</p>${state.cfg.name ? `<span class="cartouche">${hieroName(state.cfg.name)}</span>` : ""}
         <p class="note">${esc(cur.about)}</p></div></div>
       <div class="pts"><div class="pts-bar" role="img" aria-label="${pts} von ${MAX_POINTS} Punkten"><span class="fill" style="width:${pts / MAX_POINTS * 100}%"></span>${ticks}</div>
@@ -3994,8 +4028,8 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     const pts = rankPoints();
     return `<div class="ruler-grid">${rulerOrder.map(({ id, rank }) => {
       const r = RULERS[id], open = state.rank >= rank;
-      return open ? `<button type="button" class="ruler-card" data-ruler="${id}"><span class="rc-art">${rulerSVG(id)}</span><b>${r.name}</b><small>${r.years}</small><small>hat dich ${zur()} ${rankName(rank)} ernannt</small></button>`
-        : `<div class="ruler-card locked"><span class="rc-art">${rulerSVG(id)}</span><b>${r.name}</b><small>${r.years}</small><small>trifft dich, wenn du ${rankName(rank)} wirst (noch ${ptsWord(Math.max(0, RANKS[rank].min - pts))})</small></div>`;
+      return open ? `<button type="button" class="ruler-card" data-ruler="${id}"><span class="rc-art">${rulerArt(id)}</span><b>${r.name}</b><small>${r.years}</small><small>hat dich ${zur()} ${rankName(rank)} ernannt</small></button>`
+        : `<div class="ruler-card locked"><span class="rc-art">${rulerArt(id)}</span><b>${r.name}</b><small>${r.years}</small><small>trifft dich, wenn du ${rankName(rank)} wirst (noch ${ptsWord(Math.max(0, RANKS[rank].min - pts))})</small></div>`;
     }).join("")}</div>`;
   }
   function showColl(tab) {
@@ -4011,7 +4045,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     } else if (collTab === "gold") {
       info.textContent = `${state.treasures.length} von ${TREASURES.length} Goldschätzen gefunden. Alle ${state.cfg.goldEvery || 50} Aufgaben gibt es Gold, abwechselnd einen Gold-Welpen und einen Goldschatz.`;
       body.innerHTML = `<div class="grid">${TREASURES.map((t) => state.treasures.includes(t.id)
-        ? `<button type="button" class="item" data-treasure="${t.id}"><div class="photo treasure">${treasureSVG(t.id, state.cfg.name)}</div><span>${esc(t.name)}</span></button>`
+        ? `<button type="button" class="item" data-treasure="${t.id}"><div class="photo treasure">${treasureArt(t.id, state.cfg.name)}</div><span>${esc(t.name)}</span></button>`
         : `<div class="item locked"><div class="lock">?</div><span>Noch verborgen</span></div>`).join("")}</div>`;
     } else if (collTab === "weg") {
       info.textContent = "";
@@ -4042,14 +4076,14 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   $("collBody").addEventListener("click", (e) => {
     const p = e.target.closest("[data-pup]"), t = e.target.closest("[data-treasure]"), tp = e.target.closest("[data-temple]"), d = e.target.closest("[data-doc]"), ru = e.target.closest("[data-ruler]");
     if (p) { const x = PUP_BY_ID[p.dataset.pup]; detail(x.name, pupPhoto(x, state.pups[x.id].g > 0, false), `<p>${esc(x.fact)}</p><p class="credit">${credit(x)}</p>`); }
-    if (t) { const x = TREASURE_BY_ID[t.dataset.treasure]; detail(x.name, `<div class="photo treasure">${treasureSVG(x.id, state.cfg.name)}</div>`, `<p>${esc(x.fact)}</p>${x.ruler ? `<p><b>${RULERS[x.ruler].name}</b> (${RULERS[x.ruler].years}): ${esc(RULERS[x.ruler].fact)} ${state.cfg.mythen ? esc(RULERS[x.ruler].story) : ""}</p>` : ""}`); }
+    if (t) { const x = TREASURE_BY_ID[t.dataset.treasure]; detail(x.name, `<div class="photo treasure">${treasureArt(x.id, state.cfg.name)}</div>`, `<p>${esc(x.fact)}</p>${x.ruler ? `<p><b>${RULERS[x.ruler].name}</b> (${RULERS[x.ruler].years}): ${esc(RULERS[x.ruler].fact)} ${state.cfg.mythen ? esc(RULERS[x.ruler].story) : ""}</p>` : ""}`); }
     if (tp) templeDetail(tp.dataset.temple);
     if (d) showDoc(state.docs[+d.dataset.doc], true);
     if (ru) rulerDetail(ru.dataset.ruler);
   });
   function rulerDetail(id) {
     const r = RULERS[id], rank = rulerOrder.find((x) => x.id === id).rank, tr = TREASURES.filter((x) => x.ruler === id);
-    detail(r.name, `<div class="detail-ruler">${rulerSVG(id)}</div>`,
+    detail(r.name, `<div class="detail-ruler">${rulerArt(id)}</div>`,
       `<p class="note">${r.years} · verleiht den Rang ${rankName(rank)}</p><p>${esc(r.fact)}</p>${state.cfg.mythen ? `<p class="myth">${esc(r.story)}</p>` : ""}`
       + (tr.length ? `<p class="note">Goldschatz: ${tr.map((x) => `${esc(x.name)} ${state.treasures.includes(x.id) ? "(gefunden)" : "(noch verborgen)"}`).join(", ")}</p>` : ""));
   }
@@ -4061,7 +4095,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
         <small class="sk-next">${locked ? `Kommt ab Stufe ${STUFEN[s.lv]}.` : esc(starNext(s.id))}</small></li>`;
     }).join("");
     const needs = templeNeeds(id);
-    detail(`Tempel ${godArticle(t.god)} ${g.name}`, `<div class="detail-god">${godSVG(t.god)}</div>`,
+    detail(`Tempel ${godArticle(t.god)} ${g.name}`, `<div class="detail-god">${godArt(t.god)}</div>`,
       `<p><b>${g.name}</b>, ${g.title}. ${esc(g.fact)}</p>${state.cfg.mythen ? `<p class="myth">${esc(g.story)}</p>` : ""}<p class="note">${esc(t.why)}</p>
        <p>Hier übst du: <b>${t.area}</b>. Dein Grad: <b>${cur ? gradeName(cur) : "noch keiner"}</b> (${ptsWord(cur)}).</p>
        <ul class="grade-steps">${[1, 2, 3].map((k) => `<li class="${cur >= k ? "on" : ""}"><b>${gradeName(k)}</b> (${ptsWord(k)}): ${needs[k]} ${needs[k] === 1 ? "Aufgabenart" : "Aufgabenarten"} mit ${"★".repeat(k)}</li>`).join("")}</ul>
@@ -4096,7 +4130,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   $("templeBtn").addEventListener("click", () => {
     $("templeGrid").innerHTML = `<button type="button" class="temple-card${state.station ? "" : " on"}" data-pick=""><span class="tc-god auto"><svg viewBox="-12 -18 24 38" aria-hidden="true">${ankh(0, 0, 1.3, "var(--gold-bright)")}</svg></span><span class="tc-text"><b>Automatik</b><small>Alle Tempel gemischt, die App wählt nach deinem Lernstand.</small></span></button>` +
       TEMPLES.filter((t) => state.areas[t.id]).map((t) => `<button type="button" class="temple-card${state.station === t.id ? " on" : ""}" data-pick="${t.id}">
-        <span class="tc-god">${godSVG(t.god)}</span><span class="tc-text"><b>${GODS[t.god].name}</b><small>${t.area}</small></span><span class="tc-seal">${sealSVG(t.id, state.tg[t.id] || 0)}</span></button>`).join("");
+        <span class="tc-god">${godArt(t.god)}</span><span class="tc-text"><b>${GODS[t.god].name}</b><small>${t.area}</small></span><span class="tc-seal">${sealSVG(t.id, state.tg[t.id] || 0)}</span></button>`).join("");
     openOverlay("temples"); $("templesClose").focus();
   });
   $("templeGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b) setStation(b.dataset.pick); });

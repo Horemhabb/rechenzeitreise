@@ -61,6 +61,10 @@ Alle Fotos stammen von Wikimedia Commons und sind gemeinfrei oder CC0:
 
 Die zwölf Bilder des Mädchens im Ordner begleiterin/ wurden für diese App mit einem KI-Bildmodell erzeugt (Higgsfield, Nano Banana Pro) und von Hand freigestellt.
 
+## Götter, Herrscher und Schätze
+
+Die 26 Bilder im Ordner bilder/ (8 Götter, 6 Herrscherinnen und Herrscher, 12 Schätze) wurden für diese App lokal mit einem KI-Bildmodell erzeugt (Z-Image Turbo in ComfyUI), im Stil von Meret beschrieben und von Claude gegen Meret geprüft. Die Figuren sind automatisch freigestellt. Fehlt ein Bild, zeigt die App die gezeichnete Fassung. Welche Variante für welches Motiv gewählt wurde, steht in bilder/herkunft.json.
+
 ## Schriften
 
 Andika, Marcellus und Noto Sans Egyptian Hieroglyphs (SIL Open Font License 1.1, siehe fonts/LIZENZ.md). Sie werden von der App selbst ausgeliefert.
