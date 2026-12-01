@@ -319,25 +319,29 @@ table.plan caption { text-align: left; color: var(--muted); font-size: .85rem; p
 .ruler-card small { color: var(--muted); font-size: .78rem; line-height: 1.25; }
 .rc-art svg { width: 84px; height: auto; }
 .ruler-card.locked { border-style: dashed; border-color: var(--muted); }
-.ruler-card.locked .rc-art { filter: grayscale(1) brightness(.35) opacity(.55); }
+.ruler-card.locked .rc-art { filter: grayscale(1) brightness(.5) opacity(.7); }
 .detail-ruler svg { width: 150px; height: auto; }
 .doc-why { display: block; margin-top: 8px; font-size: .92rem; }
 .temple-list, .temple-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; width: 100%; }
 .temple-card { display: flex; align-items: center; gap: 8px; text-align: left; border: 2px solid var(--ink); border-radius: 12px; background: var(--card2); padding: 4px 8px; min-width: 0; }
 .temple-card.on { border-color: var(--lapis); box-shadow: 0 0 0 3px var(--lapis-soft); }
-.tc-god { width: 42px; height: 80px; flex: none; display: grid; place-items: center; }
+.tc-god { width: 52px; height: 96px; flex: none; display: grid; place-items: center; }
 .tc-god svg { width: 42px; height: 80px; }
 .tc-god img, .detail-god img, .doc-god img, .career-art img, .rc-art img, .detail-ruler img, .doc-ruler img { display: block; width: auto; max-width: 100%; object-fit: contain; -webkit-user-drag: none; user-select: none; }
-.tc-god img { height: 80px; }
+.tc-god img { height: 96px; }
 .detail-god img { height: 230px; }
-.doc-god img { height: 160px; }
-.career-art img { height: 150px; margin-inline: auto; }
+.doc-god img { height: 180px; }
+.career-art { flex: none; }
+.career-art img { max-width: none; height: 130px; margin-inline: auto; }
+.career > div { min-width: 0; }
+.career .cartouche { max-width: 100%; overflow: hidden; }
 .rc-art img { height: 130px; margin-inline: auto; }
 .detail-ruler img, .doc-ruler img { height: 230px; margin-inline: auto; }
 .kartusche-art { position: relative; width: 100%; height: 100%; container-type: inline-size; }
 .kartusche-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.k-name { position: absolute; left: 34%; top: 27%; width: 33%; height: 50%; display: flex; flex-direction: row-reverse; align-items: center; justify-content: center; gap: 2cqw; font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif; font-size: var(--fs, 12cqw); line-height: 1.05; color: var(--ink, #1c1917); }
-.k-col { display: flex; flex-direction: column; align-items: center; -webkit-text-stroke: .025em currentColor; }
+.k-name { position: absolute; left: 31%; top: 27%; width: 38%; height: 50%; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 2cqw; font-family: "Noto Sans Egyptian Hieroglyphs", sans-serif; font-size: 12px; line-height: 1.05; color: #1c1917; }
+@supports (container-type: inline-size) { .k-name { font-size: var(--fs, 12cqw); } }
+.k-col { display: flex; flex-direction: column; align-items: center; -webkit-text-stroke: .04em currentColor; }
 .tc-god.auto svg { width: 30px; height: 40px; overflow: visible; }
 .tc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .tc-text small { color: var(--muted); font-size: .8rem; line-height: 1.25; }
@@ -661,9 +665,9 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
       story: "Am Tag fährt Ra mit seiner Barke über den Himmel. In der Nacht reist er durch die Unterwelt, wo die große Schlange Apophis auf ihn wartet. Jeden Morgen besiegt er sie. So erklärten sich die Ägypter, warum die Sonne immer wieder aufgeht." },
     thot: { name: "Thot", title: "Gott der Weisheit, der Schrift und des Rechnens",
       fact: "Thot hat den Kopf eines Ibis, eines Vogels mit langem, gebogenem Schnabel. Die Ägypter glaubten, er habe die Hieroglyphen erfunden.",
-      story: "Eine alte Sage erzählt: Einmal spielte Thot gegen den Mond ein Brettspiel und gewann ein kleines Stück seines Lichts, etwa ein Siebzigstel. Daraus machte er fünf neue Tage. Seitdem, so die Sage, hat das Jahr 365 Tage statt 360. Rechne nach: 360 : 70 ist ungefähr 5." },
+      story: "Eine alte Sage erzählt: Einmal spielte Thot gegen den Mond ein Brettspiel und gewann ein kleines Stück seines Lichts, etwa ein Siebzigstel. Daraus machte er fünf neue Tage. So kam das Jahr auf 365 statt 360 Tage. Rechne nach: Ein Siebzigstel von 360 Tagen sind ungefähr 5 Tage." },
     osiris: { name: "Osiris", title: "Gott der Unterwelt und der Fruchtbarkeit",
-      fact: "Osiris hat grüne Haut wie junges Korn. Er trägt eine hohe weiße Krone mit Federn, einen Krummstab und eine Geißel.",
+      fact: "Osiris hat grüne Haut wie junges Korn und ist wie eine Mumie in weiße Binden gewickelt. Er trägt eine hohe weiße Krone mit Federschmuck, einen Krummstab und eine Geißel.",
       story: "Sein Bruder Seth war eifersüchtig und ließ Osiris verschwinden. Seine Frau Isis suchte ihn überall und fand ihn wieder. Seitdem herrscht Osiris im Jenseits und lässt jedes Jahr nach der Nilflut das Korn neu wachsen." },
     bastet: { name: "Bastet", title: "Göttin der Katzen, Beschützerin von Haus und Familie",
       fact: "Bastet hat den Kopf einer Katze. In ihrer Stadt Bubastis feierten die Menschen große Feste mit Musik und Tanz.",
@@ -672,13 +676,13 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
       fact: "Isis trägt einen Thron auf dem Kopf. Ihr Name bedeutet wahrscheinlich „Thron“ oder „Sitz“.",
       story: "Als Osiris verschwunden war, suchte Isis das ganze Land ab. Mit Geduld und Zauberkraft fand sie alle verlorenen Teile und fügte sie wieder zu einem Ganzen zusammen." },
     seschat: { name: "Seschat", title: "Göttin der Schrift und des Messens",
-      fact: "Seschat trägt einen Stern mit sieben Zacken über dem Kopf und ein Pantherfell über dem Kleid.",
+      fact: "Auf alten Bildern trägt Seschat einen Stern mit sieben Zacken über dem Kopf und ein Pantherfell. Zähl auf unserem Bild nach: Da hat sich der Maler verzählt!",
       story: "Bevor ein Tempel gebaut wurde, spannte der Pharao mit Seschat eine Schnur über den Boden und maß den Grundriss ab. Diese Feier hieß „Strickspannen“." },
     horus: { name: "Horus", title: "Gott des Himmels, ein Falke",
-      fact: "Horus ist der Sohn von Isis und Osiris. Sein Auge, das Udjat-Auge, war ein beliebtes Schutzamulett.",
+      fact: "Horus ist der Sohn von Isis und Osiris. Er trägt die rot-weiße Doppelkrone für ganz Ägypten. Sein Auge, das Udjat-Auge, war ein beliebtes Schutzamulett.",
       story: "Im Streit mit Seth verlor Horus ein Auge. Thot, der weise Gott, heilte es wieder. Seitdem steht das Horusauge für Schutz und Heilung." },
     hathor: { name: "Hathor", title: "Göttin der Liebe, der Musik und der Freude",
-      fact: "Hathor trägt Kuhhörner mit einer Sonnenscheibe dazwischen. Ihr Musikinstrument ist das Sistrum, eine Rassel.",
+      fact: "Hathor trägt Kuhhörner mit einer Sonnenscheibe dazwischen. Ihr Musikinstrument ist das Sistrum, eine Rassel. Auf unserem Bild hält sie das Anch, das Zeichen für Leben.",
       story: "Die Ägypter glaubten, der Klang ihres Sistrums vertreibe schlechte Laune und alles Böse. Bei ihren Festen wurde gesungen, getanzt und gelacht." },
   };
 
@@ -719,7 +723,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
       fact: "Ramses II. regierte etwa 66 Jahre lang, so lange wie kaum ein anderer Pharao.",
       story: "Er ließ die Tempel von Abu Simbel in einen Felsen hauen. Als ein Stausee sie überfluten sollte, wurden sie in den 1960er-Jahren in Blöcke zersägt und weiter oben wieder aufgebaut." },
     hatschepsut: { name: "Hatschepsut", years: "um 1479 bis 1458 v. Chr.",
-      fact: "Hatschepsut regierte als Pharaonin. Auf Statuen und Bildern ließ sie sich mit dem Königsbart zeigen, wie ein männlicher Pharao.",
+      fact: "Hatschepsut regierte als Pharaonin. Auf Statuen und Bildern ließ sie sich oft mit dem Königsbart zeigen, so wie ein männlicher Pharao.",
       story: "Sie schickte Schiffe ins ferne Land Punt. Die brachten Weihrauchbäume mit, die vor ihrem Tempel in Deir el-Bahari gepflanzt wurden." },
     tutanchamun: { name: "Tutanchamun", years: "um 1332 bis 1323 v. Chr.",
       fact: "Tutanchamun wurde schon mit etwa neun Jahren König.",
@@ -732,27 +736,27 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   // Goldschätze: jedes zweite Goldbild (abwechselnd mit einem Gold-Welpen)
   const TREASURES = [
     { id: "kartusche", name: "Deine goldene Kartusche", ruler: null,
-      fact: "Eine Kartusche ist ein Ring aus Seil, der einen Namen beschützt. In Kartuschen schrieben die Ägypter die Namen ihrer Pharaonen." },
+      fact: "Eine Kartusche ist ein Ring aus Seil, der einen Namen beschützt. In Kartuschen schrieben die Ägypter die Namen ihrer Pharaonen. In deiner steht dein Name, wie bei einer Königin oder einem König." },
     { id: "maske", name: "Die Goldmaske des Tutanchamun", ruler: "tutanchamun",
       fact: "Die Maske ist aus Gold mit blauem Glas und Halbedelsteinen. Sie lag auf dem Gesicht der Mumie des jungen Königs." },
     { id: "skarabaeus", name: "Der goldene Skarabäus", ruler: null,
-      fact: "Der Skarabäus ist ein Käfer, der eine Kugel vor sich herrollt. Die Ägypter sahen darin den Sonnengott, der die Sonne über den Himmel rollt." },
+      fact: "Der Skarabäus ist ein Käfer, der eine Kugel vor sich herrollt. Die Ägypter sahen darin den Sonnengott, der die Sonne über den Himmel rollt. Auf Schmuck hat er oft Flügel und trägt die rote Sonnenscheibe." },
     { id: "muenze", name: "Kleopatras Münze", ruler: "kleopatra",
-      fact: "Kleopatra ließ Münzen mit ihrem eigenen Bild prägen. Einige davon gibt es bis heute." },
+      fact: "Kleopatra ließ Münzen mit ihrem eigenen Bild prägen. Einige davon gibt es bis heute. Echte Münzen sind einfarbig aus Metall, die blauen Haare auf unserem Bild sind ausgedacht." },
     { id: "auge", name: "Das Horusauge", ruler: null,
       fact: "Das Udjat-Auge des Horus war ein Schutzamulett. Viele Ägypter trugen es an einer Kette." },
     { id: "nofretete", name: "Die Büste der Nofretete", ruler: "nofretete",
-      fact: "Die Büste ist aus Kalkstein und bunt bemalt. Ein Auge wurde nie eingesetzt, warum, weiß niemand genau." },
+      fact: "Die Büste ist aus Kalkstein und bunt bemalt. Bei der echten Büste in Berlin fehlt ein Auge, warum, weiß niemand genau. Auf unserem Bild hat sie zwei." },
     { id: "anch", name: "Das Anch", ruler: null,
       fact: "Das Anch ist die Hieroglyphe für „Leben“. Götter halten es oft in der Hand." },
     { id: "pyramide", name: "Die Pyramide des Cheops", ruler: "cheops",
-      fact: "Früher war die Pyramide mit glattem weißem Kalkstein verkleidet und glänzte in der Sonne." },
+      fact: "Früher war die Pyramide mit glattem weißem Kalkstein verkleidet und glänzte in der Sonne. Heute sieht man die Steinblöcke darunter. Vielleicht war die Spitze sogar vergoldet." },
     { id: "barke", name: "Die Sonnenbarke des Ra", ruler: null,
       fact: "Neben der Cheops-Pyramide fanden Forscher ein über 40 m langes Boot aus Zedernholz, vielleicht für die Reise des Königs mit dem Sonnengott." },
     { id: "abusimbel", name: "Der Tempel von Abu Simbel", ruler: "ramses",
       fact: "Vor dem Tempel sitzen vier riesige Figuren von Ramses II., jede etwa 20 m hoch." },
     { id: "palette", name: "Die Schreibpalette des Thot", ruler: null,
-      fact: "Schreiber hatten eine Palette mit schwarzer und roter Farbe und Binsen als Pinsel. Rot schrieb man zum Beispiel Überschriften." },
+      fact: "Schreiber hatten eine Holzpalette mit Farbnäpfchen, meist schwarz und rot, und Binsen als Pinsel. Rot schrieb man zum Beispiel Überschriften." },
     { id: "tempel", name: "Der Tempel der Hatschepsut", ruler: "hatschepsut",
       fact: "Ihr Tempel in Deir el-Bahari hat drei große Terrassen und lehnt sich an eine steile Felswand." },
   ];
@@ -2458,7 +2462,7 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
   // springt die gezeichnete SVG-Fassung ein (Fehler-Listener unten), das Spiel bleibt also immer vollständig.
   const ART_DIR = { gott: "bilder/goetter/", herrscher: "bilder/herrscher/", schatz: "bilder/schaetze/" };
   function artImg(kind, id, alt) {
-    return `<img class="art-img art-${kind}" src="${ART_DIR[kind]}${id}.webp" alt="${esc(alt || "")}" data-kind="${kind}" data-id="${id}" draggable="false" decoding="async">`;
+    return `<img class="art-img art-${kind}" src="${ART_DIR[kind]}${id}.webp" alt="" data-name="${esc(alt || "")}" data-kind="${kind}" data-id="${id}" draggable="false" decoding="async">`;
   }
   function godArt(id) { return artImg("gott", id, GODS[id] ? GODS[id].name : ""); }
   function rulerArt(id) { return artImg("herrscher", id, RULERS[id] ? RULERS[id].name : ""); }
@@ -2466,8 +2470,8 @@ details summary { cursor: pointer; font-weight: 700; } details summary small { c
     const t = TREASURE_BY_ID[id];
     if (id !== "kartusche") return artImg("schatz", id, t ? t.name : "");
     // Die Kartusche trägt den Namen des Kindes in Hieroglyphen: als Text über dem gemalten Ring, senkrecht wie auf Tempelwänden
-    const glyphs = [...(hieroName(name) || "\u{132F9}\u{131F3}\u{13283}")], n = glyphs.length;
-    const cols = n > 5 ? 2 : 1, per = Math.ceil(n / cols), fs = Math.min(cols === 1 ? 14 : 11, 42 / per);
+    const glyphs = [...(hieroName(name) || "\u{132F9}\u{131F3}\u{13283}")].slice(0, 14), n = glyphs.length;
+    const cols = n > 5 ? 2 : 1, per = Math.ceil(n / cols), fs = Math.max(5, Math.min(cols === 1 ? 17 : 13, 46 / per));
     const spalten = Array.from({ length: cols }, (_, c) => `<span class="k-col">${glyphs.slice(c * per, (c + 1) * per).map((g) => `<span>${esc(g)}</span>`).join("")}</span>`).join("");
     return `<div class="kartusche-art">${artImg("schatz", "kartusche", t ? t.name : "")}<span class="k-name" style="--fs:${f1(fs)}cqw" aria-hidden="true">${spalten}</span></div>`;
   }
